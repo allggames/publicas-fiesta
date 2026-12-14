@@ -19,7 +19,7 @@ function render(){
   const avatar=el('div',p.nombre.trim().slice(0,2).toUpperCase(),'avatar');
   const url=safePhoto(p.foto_url);
   if(url){const img=el('img');img.src=url;img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>img.remove();avatar.append(img);}
-  const info=el('div',undefined,'grow');info.append(el('strong',p.nombre),el('div','Contactar por WhatsApp','sub'));
+  const info=el('div',undefined,'grow');info.append(el('strong',p.nombre));
   a.append(avatar,info,el('span','↗','arrow'));$('lista').append(a);
  }
 }
