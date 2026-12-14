@@ -24,7 +24,10 @@ body.public-page{font-family:'Space Grotesk',Arial,sans-serif}
 .public-page #eventName{font-weight:700;letter-spacing:-.025em}
 .public-page .label{font-family:'Space Grotesk',Arial,sans-serif;font-weight:600;font-size:17px;letter-spacing:-.025em;color:#f2edf6;margin:24px 0 14px;text-transform:none}
 .public-page .person strong{font-weight:600;font-size:17px;letter-spacing:-.025em;line-height:1.3}
-.public-page .avatar{font-weight:700}
+.public-page .avatar{font-weight:700;width:58px;height:58px}
+.public-page .avatar img{display:block;width:100%;height:100%;object-fit:cover}
+.public-page .mark.has-logo{mix-blend-mode:screen;background:transparent;border:0;box-shadow:none;border-radius:0}
+.public-page .mark.has-logo img{display:block;object-fit:contain}
 .public-page #buscar{font-family:inherit;font-size:16px;font-weight:500;letter-spacing:-.02em}
 .public-page footer{font-weight:400;letter-spacing:-.01em}
 </style></head><body class="public-page"><div class="cdf-stage" aria-hidden="true"><div class="cdf-aurora"></div><div class="cdf-beam"></div><div class="cdf-beam pink"></div><div class="cdf-beam green"></div><div class="cdf-grain"></div></div><main><header><div class="mark" id="eventLogo" aria-hidden="true">CDF</div><h1 id="titulo">Publicas CDF</h1><p id="eventName" hidden></p><p id="eventDate" hidden></p><p>Conseguí tus anticipadas</p></header><input id="buscar" type="search" placeholder="Buscar un pública..." aria-label="Buscar un pública"><div class="label">Elegí tu pública</div><div id="estado" class="status" role="status">Cargando...</div><section id="lista" aria-label="Públicas disponibles"></section><footer>Contactá directamente a tu pública oficial.</footer></main><script type="module" src="./public.js?v=cdf6"></script></body></html>
