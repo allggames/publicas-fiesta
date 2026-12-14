@@ -34,7 +34,7 @@ function renderLogo(url){
     canvas.setAttribute('aria-hidden','true');
     host.replaceChildren(canvas);
    }
-   host.classList.add('logo-transparent');
+   if(dark/total>=0.8)host.classList.add('logo-transparent');
   }catch(e){/* La imagen original se conserva si no se puede leer el archivo. */}
  };
  host.classList.add('has-logo');host.classList.remove('logo-transparent');
@@ -42,7 +42,7 @@ function renderLogo(url){
  img.src=url;
 }
 
-function showEvent(e){eventSettings=e;$('titulo').textContent=e.titulo;document.title=e.titulo+' | Anticipadas';$('eventName').textContent=e.evento;$('eventName').hidden=!e.evento;$('eventDate').hidden=!e.fecha;if(e.fecha)$('eventDate').textContent=new Intl.DateTimeFormat('es-AR',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(e.fecha+'T00:00:00Z'));const logo=safePhoto(e.logo_url);if(logo)renderLogo(logo);}
+function showEvent(e){eventSettings=e;$('titulo').textContent=e.titulo;document.title=e.titulo+' | Anticipadas';$('eventName').textContent=e.evento;$('eventName').hidden=!e.evento;$('eventDate').hidden=!e.fecha;if(e.fecha)$('eventDate').textContent=new Intl.DateTimeFormat('es-AR',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(e.fecha+'T00:00:00Z'));const logo=safePhoto(e.logo_url);if(logo){if(new URL(logo).searchParams.get('cdf_custom')==='1'){renderLogo(logo);}else{const host=$('eventLogo');const img=el('img');img.alt='';img.src='./cdf-logo-transparent.svg';img.onerror=()=>renderLogo(logo);host.classList.add('has-logo','logo-transparent');host.replaceChildren(img);}}}
 $('titulo').textContent=config.titulo;
 let rows=[];
 const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -59,7 +59,7 @@ function render(){
   const url=safePhoto(p.foto_url);
   if(url){const initials=avatar.textContent;const img=el('img');img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>{avatar.textContent=initials;};avatar.replaceChildren(img);img.src=url;}
   const info=el('div',undefined,'grow');info.append(el('strong',p.nombre));
-  a.append(avatar,info,el('span','↗','arrow'));$('lista').append(a);
+  const arrow=el('span',undefined,'arrow');arrow.setAttribute('aria-hidden','true');a.append(avatar,info,arrow);$('lista').append(a);
  }
 }
 $('buscar').addEventListener('input',render);
