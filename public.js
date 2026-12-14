@@ -1,4 +1,4 @@
-import {config} from './config.js';
+import {config} from './config.js?v=cdf1';
 import {getPublicas,el,safePhoto} from './api.js';
 const $=id=>document.getElementById(id);
 $('titulo').textContent=config.titulo;
