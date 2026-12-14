@@ -1,5 +1,6 @@
 import {configured,session,clearSession,login,logout,request,getPublicas,savePublica,removePublica,el,safePhoto} from '../api.js';
 import {preparePhoto,uploadPhoto} from '../photo.js?v=1';
+import {cropProfilePhoto} from './crop.js?v=1';
 import {defaults,getEvent,saveEvent,getClicks,reorder} from '../event.js?v=1';
 const $=id=>document.getElementById(id);
 let stats=new Map(),ready=false,orderDirty=false,originalRows=[],dragId=null,eventData={...defaults},eventLogoBlob=null,eventLogoObject='',eventLogoVersion=0,eventLogoLoading=false;
@@ -23,7 +24,7 @@ let rows=[],busy=false;
 let existingPhoto='',pendingPhoto=null,previewObject='',photoVersion=0,photoLoading=false;
 function previewPhoto(url){if(previewObject){URL.revokeObjectURL(previewObject);previewObject='';}const img=$('photoPreview');img.hidden=!url;if(url)img.src=url;else img.removeAttribute('src');$('removePhoto').hidden=!url;}
 function resetPhoto(url=''){photoVersion++;photoLoading=false;existingPhoto=url;pendingPhoto=null;$('foto').value='';previewPhoto(safePhoto(url));}
-$('foto').addEventListener('change',async()=>{const file=$('foto').files[0];if(!file)return;const version=++photoVersion;photoLoading=true;try{const blob=await preparePhoto(file);if(version!==photoVersion)return;pendingPhoto=blob;const url=URL.createObjectURL(blob);previewPhoto(url);previewObject=url;status('Foto lista para guardar.');}catch(e){if(version===photoVersion){$('foto').value='';status(e.message,true);}}finally{if(version===photoVersion)photoLoading=false;}});
+$('foto').addEventListener('change',async()=>{const file=$('foto').files[0];if(!file)return;const version=++photoVersion;photoLoading=true;try{const blob=await cropProfilePhoto(file);if(version!==photoVersion)return;if(!blob){$('foto').value='';status('Se conservó la foto anterior.');return;}pendingPhoto=blob;const url=URL.createObjectURL(blob);previewPhoto(url);previewObject=url;status('Foto lista para guardar.');}catch(e){if(version===photoVersion){$('foto').value='';status(e.message,true);}}finally{if(version===photoVersion)photoLoading=false;}});
 $('removePhoto').addEventListener('click',()=>resetPhoto());
 function status(message='',error=false){$('status').textContent=message;$('status').classList.toggle('error',error);}
 function showLoggedIn(value){$('loginPanel').hidden=value;$('panel').hidden=!value;}
