@@ -34,4 +34,13 @@ body.public-page{font-family:'Space Grotesk',Arial,sans-serif}
 .public-page .person .arrow{display:block;width:22px;height:22px;position:relative;flex:none;font-size:0;color:var(--person-color,#3264ff)}
 .public-page .person .arrow::before{content:"";position:absolute;width:13px;height:2px;background:currentColor;left:3px;top:11px;transform:rotate(-45deg);border-radius:2px}
 .public-page .person .arrow::after{content:"";position:absolute;top:4px;right:3px;width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;border-radius:1px}
+
+/* Tarjetas compactas para pantallas móviles */
+@media(max-width:600px){
+ .public-page #lista .person{min-height:62px;padding:8px 12px;gap:11px;border-width:1.5px;border-radius:14px;margin-bottom:8px}
+ .public-page #lista .avatar{width:44px;height:44px}
+ .public-page #lista .person strong{font-size:16px;line-height:1.25}
+ .public-page #lista .person .arrow{width:20px;height:20px}
+ .public-page #estado:empty{min-height:0}
+}
 </style></head><body class="public-page"><div class="cdf-stage" aria-hidden="true"><div class="cdf-aurora"></div><div class="cdf-beam"></div><div class="cdf-beam pink"></div><div class="cdf-beam green"></div><div class="cdf-grain"></div></div><main><header><div class="mark" id="eventLogo" aria-hidden="true">CDF</div><h1 id="titulo">Publicas CDF</h1><p id="eventName" hidden></p><p id="eventDate" hidden></p><p>Conseguí tus anticipadas</p></header><input id="buscar" type="search" placeholder="Buscar un pública..." aria-label="Buscar un pública"><div class="label">Elegí tu pública</div><div id="estado" class="status" role="status">Cargando...</div><section id="lista" aria-label="Públicas disponibles"></section><footer>Contactá directamente a tu pública oficial.</footer></main><script type="module" src="./public.js?v=cdf10"></script></body></html>
