@@ -1,4 +1,4 @@
-<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Publicas CDF | Anticipadas</title><meta name="theme-color" content="#08080b"><link rel="stylesheet" href="./style.css?v=cdf3"><style>
+<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Publicas CDF | Anticipadas</title><meta name="theme-color" content="#08080b"><link rel="stylesheet" href="./style.css?v=cdf3"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Syne:wght@600;700;800&amp;display=swap" rel="stylesheet"><style>
 /* CDF: escenario nocturno animado. Solo afecta a la página pública. */
 body.public-page{background:#08080d;isolation:isolate;position:relative}
 .public-page .cdf-stage{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1;background:#08080d}
@@ -15,4 +15,16 @@ body.public-page{background:#08080d;isolation:isolate;position:relative}
 @keyframes cdf-dust{from{background-position:10px 18px,52px 71px,87px 25px}to{background-position:103px -95px,189px -86px,260px -102px}}
 @media(max-width:600px){.cdf-stage .cdf-aurora{inset:-12%}.cdf-stage .cdf-beam{width:80%;left:-24%}.cdf-stage .cdf-beam.pink{left:auto;right:-24%}.cdf-stage .cdf-beam.green{left:34%;width:90%;height:220%}.cdf-stage .cdf-grain{opacity:.17}}
 @media(prefers-reduced-motion:reduce){.cdf-stage *{animation:none!important;will-change:auto!important}}
+
+/* CDF: tipografía contemporánea, exclusiva de la página pública. */
+body.public-page{font-family:'Space Grotesk',Arial,sans-serif}
+.public-page #titulo{font-family:'Syne','Space Grotesk',Arial,sans-serif;font-weight:800;font-size:clamp(32px,7.6vw,52px);letter-spacing:-.065em;line-height:1.1;overflow-wrap:anywhere;text-wrap:balance}
+.public-page .mark:not(.has-logo){font-family:'Syne','Space Grotesk',Arial,sans-serif;font-weight:800;letter-spacing:-.065em;font-size:29px}
+.public-page header p{font-weight:500;letter-spacing:-.015em}
+.public-page #eventName{font-weight:700;letter-spacing:-.025em}
+.public-page .label{font-weight:700;font-size:12px;letter-spacing:.18em}
+.public-page .person strong{font-weight:600;font-size:17px;letter-spacing:-.025em;line-height:1.3}
+.public-page .avatar{font-weight:700}
+.public-page #buscar{font-family:inherit;font-size:16px;font-weight:500;letter-spacing:-.02em}
+.public-page footer{font-weight:400;letter-spacing:-.01em}
 </style></head><body class="public-page"><div class="cdf-stage" aria-hidden="true"><div class="cdf-aurora"></div><div class="cdf-beam"></div><div class="cdf-beam pink"></div><div class="cdf-beam green"></div><div class="cdf-grain"></div></div><main><header><div class="mark" id="eventLogo" aria-hidden="true">CDF</div><h1 id="titulo">Publicas CDF</h1><p id="eventName" hidden></p><p id="eventDate" hidden></p><p>Conseguí tus anticipadas</p></header><input id="buscar" type="search" placeholder="Buscar un pública..." aria-label="Buscar un pública"><div class="label">ELEGÍ TU PÚBLICA</div><div id="estado" class="status" role="status">Cargando...</div><section id="lista" aria-label="Públicas disponibles"></section><footer>Contactá directamente a tu pública oficial.</footer></main><script type="module" src="./public.js?v=cdf5"></script></body></html>
