@@ -18,7 +18,7 @@ function render(){
   a.target='_blank';a.rel='noopener noreferrer';a.addEventListener('click',()=>registerClick(p.id));
   const avatar=el('div',p.nombre.trim().slice(0,2).toUpperCase(),'avatar');
   const url=safePhoto(p.foto_url);
-  if(url){const img=el('img');img.src=url;img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>img.remove();avatar.append(img);}
+  if(url){const initials=avatar.textContent;const img=el('img');img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>{avatar.textContent=initials;};avatar.replaceChildren(img);img.src=url;}
   const info=el('div',undefined,'grow');info.append(el('strong',p.nombre));
   a.append(avatar,info,el('span','↗','arrow'));$('lista').append(a);
  }
