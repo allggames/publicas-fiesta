@@ -1,20 +1,12 @@
-<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Publicas CDF | Anticipadas</title><meta name="theme-color" content="#08080b"><link rel="stylesheet" href="./style.css?v=cdf8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Sora:wght@600;700;800&amp;display=swap" rel="stylesheet"><style>
-/* CDF: escenario nocturno animado. Solo afecta a la página pública. */
-body.public-page{background:#08080d;isolation:isolate;position:relative}
-.public-page .cdf-stage{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1;background:#08080d}
-.cdf-stage .cdf-aurora{position:absolute;inset:-18%;background:radial-gradient(ellipse at 12% 16%,#194dff80 0%,transparent 37%),radial-gradient(ellipse at 87% 25%,#ed00b568 0%,transparent 38%),radial-gradient(ellipse at 73% 88%,#36b9454d 0%,transparent 37%),radial-gradient(ellipse at 15% 90%,#194dff45 0%,transparent 37%);animation:cdf-aurora-drift 18s ease-in-out infinite alternate;will-change:transform}
-.cdf-stage .cdf-beam{position:absolute;top:-35%;left:-18%;width:62%;height:160%;transform-origin:50% 15%;background:linear-gradient(90deg,transparent 26%,#325dff16 40%,#6284ff49 49%,#325dff13 58%,transparent 72%);transform:rotate(-30deg);animation:cdf-beam-blue 14s ease-in-out infinite alternate;will-change:transform}
-.cdf-stage .cdf-beam.pink{left:auto;right:-18%;background:linear-gradient(90deg,transparent 26%,#ed00b512 39%,#f52acb44 49%,#ed00b512 60%,transparent 72%);transform:rotate(31deg);animation:cdf-beam-pink 17s ease-in-out infinite alternate}
-.cdf-stage .cdf-beam.green{top:-55%;left:48%;width:68%;height:220%;transform-origin:50% 70%;background:linear-gradient(90deg,transparent 15%,#43c84c0a 30%,#43c84c26 42%,#68e56b4d 50%,#43c84c26 58%,#43c84c0a 70%,transparent 85%);mask-image:linear-gradient(180deg,transparent 0%,#000 23%,#000 76%,transparent 100%);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 23%,#000 76%,transparent 100%);filter:blur(10px);transform:rotate(-18deg);animation:cdf-beam-green 21s ease-in-out infinite alternate}
-.cdf-stage .cdf-grain{position:absolute;inset:0;opacity:.22;background-image:radial-gradient(circle,#c7d6ff 0.8px,transparent 1.3px),radial-gradient(circle,#ff85e7 0.8px,transparent 1.3px),radial-gradient(circle,#91e99a 0.7px,transparent 1.2px);background-size:93px 113px,137px 157px,173px 127px;background-position:10px 18px,52px 71px,87px 25px;animation:cdf-dust 28s linear infinite}
-.cdf-stage:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#08080d82 0%,#08080d40 40%,transparent 77%),linear-gradient(0deg,#08080d65,transparent 35%);}
-@keyframes cdf-aurora-drift{0%{transform:translate3d(-4%,-3%,0) scale(1)}100%{transform:translate3d(6%,4%,0) scale(1.12)}}
-@keyframes cdf-beam-blue{from{transform:rotate(-38deg) translateX(-4%)}to{transform:rotate(-7deg) translateX(16%)}}
-@keyframes cdf-beam-pink{from{transform:rotate(36deg) translateX(6%)}to{transform:rotate(4deg) translateX(-15%)}}
-@keyframes cdf-beam-green{from{transform:rotate(-24deg) translateX(-6%)}to{transform:rotate(6deg) translateX(8%)}}
-@keyframes cdf-dust{from{background-position:10px 18px,52px 71px,87px 25px}to{background-position:103px -95px,189px -86px,260px -102px}}
-@media(max-width:600px){.cdf-stage .cdf-aurora{inset:-12%}.cdf-stage .cdf-beam{width:80%;left:-24%}.cdf-stage .cdf-beam.pink{left:auto;right:-24%}.cdf-stage .cdf-beam.green{left:34%;width:90%;height:220%}.cdf-stage .cdf-grain{opacity:.17}}
-@media(prefers-reduced-motion:reduce){.cdf-stage *{animation:none!important;will-change:auto!important}}
+<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Publicas CDF | Anticipadas</title><meta name="theme-color" content="#06110e"><link rel="stylesheet" href="./style.css?v=cdf-foto1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Sora:wght@600;700;800&amp;display=swap" rel="stylesheet"><style>
+/* CDF: fotografía del evento con filtro oscuro, solo página pública. */
+body.public-page{background:#06110e;isolation:isolate;position:relative;--accent:#7fdab3;--muted:#d1dcd6}
+.public-page .cdf-stage{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at center,#102e25,#030907 82%)}
+.public-page .cdf-stage::before{content:"";position:absolute;inset:0;background:url("./cdf-event-background.webp") center 44% / cover no-repeat}
+.public-page .cdf-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,9,7,.68) 0%,rgba(2,9,7,.57) 42%,rgba(2,9,7,.75) 100%)}
+@media(min-width:900px){
+ .public-page .cdf-stage::before{width:min(100%,1050px);left:50%;right:auto;transform:translateX(-50%);background-position:center 42%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+}
 
 /* CDF: tipografía contemporánea, exclusiva de la página pública. */
 body.public-page{font-family:'Space Grotesk',Arial,sans-serif}
@@ -51,4 +43,28 @@ body.public-page{font-family:'Space Grotesk',Arial,sans-serif}
 .public-page .contact-link:hover{background:#292331}
 .public-page #lista .person:hover{transform:none}
 @media(max-width:600px){.public-page #lista .person{gap:9px}.public-page .contact-actions{gap:5px}.public-page .contact-link{width:44px;height:44px;border-radius:10px}.public-page .contact-link svg{width:21px;height:21px}}
-</style></head><body class="public-page"><div class="cdf-stage" aria-hidden="true"><div class="cdf-aurora"></div><div class="cdf-beam"></div><div class="cdf-beam pink"></div><div class="cdf-beam green"></div><div class="cdf-grain"></div></div><main><header><div class="mark" id="eventLogo" aria-hidden="true">CDF</div><h1 id="titulo">Publicas CDF</h1><p id="eventName" hidden></p><p id="eventDate" hidden></p><p>Conseguí tus anticipadas</p></header><input id="buscar" type="search" placeholder="Buscar un pública..." aria-label="Buscar un pública"><div class="label">Elegí tu pública</div><div id="estado" class="status" role="status">Cargando...</div><section id="lista" aria-label="Públicas disponibles"></section><footer>Contactá directamente a tu pública oficial.</footer></main><script type="module" src="./public.js?v=contactos2"></script></body></html>
+
+/* Paleta esmeralda, dorada y carbón inspirada en la fotografía. */
+.public-page header:after{height:2px;background:linear-gradient(90deg,#1d956f,#e3ba62,#1d956f);box-shadow:none}
+.public-page .mark:not(.has-logo){background:#10241e;color:#f3cd80;border-color:#3b977a;box-shadow:0 4px 20px #0004}
+.public-page header h1{color:#fff;background:none;text-shadow:0 2px 14px #0008}
+.public-page header p,.public-page footer,.public-page .status{color:#d9e3dd;text-shadow:0 1px 5px #000}
+.public-page #eventDate{color:#f1d094}
+.public-page #buscar{background:rgba(7,20,16,.92);border:1.5px solid #408d73;box-shadow:0 4px 16px #0003;color:#fff}
+.public-page #buscar::placeholder{color:#b5c9bd}
+.public-page #buscar:focus{border-color:#e6c278}
+.public-page .label{color:#f5f4ed;text-shadow:0 2px 6px #0009}
+.public-page #lista .person{--person-color:#409776;border-color:var(--person-color);background:rgba(7,19,15,.87);box-shadow:0 4px 16px #0003}
+.public-page #lista .person:nth-child(3n+2){--person-color:#ae8d49}
+.public-page #lista .person:nth-child(3n){--person-color:#387a65}
+.public-page #lista .person:hover{background:rgba(14,38,29,.96);border-color:#d4b369}
+.public-page #lista .avatar{color:#c6e9d7;background:#183b2e;border-color:#386e57}
+.public-page #lista .person:nth-child(3n+2) .avatar{color:#f4d691;background:#332a17;border-color:#8c713a}
+.public-page .contact-link{background:#0d241c;border-color:currentColor}
+.public-page .contact-link.instagram{color:#edc875;background:#272217}
+.public-page .contact-link.whatsapp{color:#82deb0;background:#102d22}
+.public-page .contact-link:hover{background:#294d3b}
+.public-page .contact-link.instagram:hover{background:#46371e}
+.public-page .contact-link:focus-visible{outline-color:#f3d086}
+
+</style></head><body class="public-page"><div class="cdf-stage" aria-hidden="true"></div><main><header><div class="mark" id="eventLogo" aria-hidden="true">CDF</div><h1 id="titulo">Publicas CDF</h1><p id="eventName" hidden></p><p id="eventDate" hidden></p><p>Conseguí tus anticipadas</p></header><input id="buscar" type="search" placeholder="Buscar un pública..." aria-label="Buscar un pública"><div class="label">Elegí tu pública</div><div id="estado" class="status" role="status">Cargando...</div><section id="lista" aria-label="Públicas disponibles"></section><footer>Contactá directamente a tu pública oficial.</footer></main><script type="module" src="./public.js?v=contactos2"></script></body></html>
