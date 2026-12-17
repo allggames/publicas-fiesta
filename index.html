@@ -76,7 +76,7 @@ body.public-page{font-family:'Space Grotesk',Arial,sans-serif}
 .public-page .official-instagrams a:hover{background:#254234;border-color:#e5c078}
 .public-page .official-instagrams svg{flex:none}
 @media(max-width:400px){.public-page .official-instagrams{gap:7px}.public-page .official-instagrams a{padding:9px 9px;font-size:12px;gap:5px}.public-page .official-instagrams svg{width:15px;height:15px}}
-@media(max-width:340px){.public-page .official-instagrams{flex-wrap:wrap}.public-page .official-instagrams a{flex:1 1 100%}}
+
 
 
 /* Versión móvil compacta: conservar tamaños cómodos para tocar. */
@@ -102,6 +102,35 @@ body.public-page{font-family:'Space Grotesk',Arial,sans-serif}
  .public-page .contact-link svg{width:19px;height:19px}
  .public-page footer{margin-top:20px;font-size:11px}
 }
-@media(max-width:340px){.public-page .official-instagrams a{flex:1 1 100%}}
+
+
+
+/* Móvil: encabezado reducido y los dos perfiles oficiales siempre en una fila. */
+@media(max-width:600px){
+ html:has(body.public-page){-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ .public-page main{padding:9px 12px 28px}
+ .public-page header{margin:0;padding:0 0 8px}
+ .public-page .mark.has-logo{width:70px;height:70px;margin:0 auto 3px}
+ .public-page .mark:not(.has-logo){width:58px;height:42px;margin:0 auto 5px;font-size:17px;border-radius:10px}
+ .public-page #titulo{font-size:clamp(21px,6.1vw,28px);line-height:1.1;margin:0 0 3px}
+ .public-page header p{font-size:12px;line-height:1.2;margin:4px 0}
+ .public-page #eventName{font-size:14px}
+ .public-page #eventDate{font-size:12px}
+ .public-page header:after{max-width:210px;margin:9px auto 0;height:1px}
+ .public-page .official-instagrams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 auto 9px;width:100%;max-width:350px}
+ .public-page .official-instagrams a{min-width:0;min-height:34px;padding:5px 5px;gap:4px;border-radius:8px;font-size:clamp(10px,3vw,12px);line-height:1.2;letter-spacing:-.025em;white-space:nowrap}
+ .public-page .official-instagrams a span{min-width:0}
+ .public-page .official-instagrams svg{width:13px;height:13px}
+ .public-page #buscar{height:39px;padding:8px 10px;border-radius:9px;font-size:16px}
+ .public-page .label{font-size:14px;margin:10px 0 7px}
+ .public-page #lista .person{min-height:54px;padding:4px 8px;gap:7px;margin-bottom:5px}
+ .public-page #lista .avatar{width:35px;height:35px}
+ .public-page #lista .person strong{font-size:14px}
+ .public-page .contact-actions{gap:4px}
+}
+@media(max-width:340px){
+ .public-page .official-instagrams a{font-size:10px;padding:5px 3px;gap:3px}
+ .public-page .official-instagrams svg{width:12px;height:12px}
+}
 
 </style></head><body class="public-page"><div class="cdf-stage" aria-hidden="true"></div><main><header><div class="mark" id="eventLogo" aria-hidden="true">CDF</div><h1 id="titulo">Publicas CDF</h1><p id="eventName" hidden></p><p id="eventDate" hidden></p><p>Conseguí tus anticipadas</p></header><nav class="official-instagrams" aria-label="Perfiles oficiales de Instagram"><a href="https://www.instagram.com/clubdelfunk_/" target="_blank" rel="noopener noreferrer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none"/></svg><span>@clubdelfunk_</span></a><a href="https://www.instagram.com/fraternidadclub/" target="_blank" rel="noopener noreferrer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none"/></svg><span>@fraternidadclub</span></a></nav><input id="buscar" type="search" placeholder="Buscar un pública..." aria-label="Buscar un pública"><div class="label">Elegí tu pública</div><div id="estado" class="status" role="status">Cargando...</div><section id="lista" aria-label="Públicas disponibles"></section><footer>Contactá directamente a tu pública oficial.</footer></main><script type="module" src="./public.js?v=logo-png1"></script></body></html>
