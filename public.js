@@ -46,21 +46,22 @@ function showEvent(e){eventSettings=e;$('titulo').textContent=e.titulo;document.
 $('titulo').textContent=config.titulo;
 let rows=[];
 const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const hasIG=p=>/^[A-Za-z0-9._]{1,30}$/.test(p.instagram||'');
+const hasWA=p=>/^[1-9][0-9]{7,14}$/.test(p.whatsapp||'');
+function contactLink(p,kind){const a=el('a',undefined,'contact-link '+kind);const ig=kind==='instagram';a.href=ig?'https://www.instagram.com/'+encodeURIComponent(p.instagram)+'/':'https://wa.me/'+p.whatsapp+'?text='+encodeURIComponent(eventSettings.mensaje);a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',(ig?'Instagram de ':'WhatsApp de ')+p.nombre);a.title=ig?'Instagram':'WhatsApp';a.innerHTML=ig?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.7A8.5 8.5 0 0 1 8 19.2L3.5 20.5l1.3-4.4A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M8.2 7.5c-.7.1-1.1.9-1 1.7.3 3 3.7 6.4 6.8 6.7.8.1 1.5-.4 1.8-1.1l.2-.8-2.5-1.3-.8 1c-1.6-.7-2.8-1.8-3.5-3.4l1-.8-1.2-2.1Z"/></svg>';a.addEventListener('click',()=>registerClick(p.id));return a;}
 function render(){
  const q=normalize($('buscar').value.trim());
- const filtered=rows.filter(p=>/^[A-Za-z0-9._]{1,30}$/.test(p.instagram||'')&&normalize(p.nombre).includes(q));
+ const filtered=rows.filter(p=>normalize(p.nombre).includes(q));
  $('lista').replaceChildren();
  $('estado').textContent=filtered.length?'':rows.length?'No encontramos ese nombre.':'Todavía no hay públicas disponibles.';
  for(const p of filtered){
-  const a=el('a',undefined,'card person');
-  a.href='https://www.instagram.com/'+encodeURIComponent(p.instagram)+'/';
-  a.target='_blank';a.rel='noopener noreferrer';a.addEventListener('click',()=>registerClick(p.id));
+  const a=el('article',undefined,'card person');
   const avatar=el('div',p.nombre.trim().slice(0,2).toUpperCase(),'avatar');
   const url=safePhoto(p.foto_url);
   if(url){const initials=avatar.textContent;const img=el('img');img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>{avatar.textContent=initials;};avatar.replaceChildren(img);img.src=url;}
   const info=el('div',undefined,'grow');info.append(el('strong',p.nombre));
-  const arrow=el('span',undefined,'arrow');arrow.setAttribute('aria-hidden','true');a.append(avatar,info,arrow);$('lista').append(a);
+  const contacts=el('div',undefined,'contact-actions');if(hasIG(p))contacts.append(contactLink(p,'instagram'));if(hasWA(p))contacts.append(contactLink(p,'whatsapp'));a.append(avatar,info,contacts);$('lista').append(a);
  }
 }
 $('buscar').addEventListener('input',render);
-try{const [list,settings]=await Promise.all([getPublicas(),getEvent().catch(()=>defaults)]);showEvent(settings);rows=list.filter(p=>/^[A-Za-z0-9._]{1,30}$/.test(p.instagram||''));render()}catch(e){$('estado').textContent='La lista todavía no está disponible. Volvé a intentar más tarde.';$('estado').classList.add('error');$('buscar').disabled=true;}
+try{const [list,settings]=await Promise.all([getPublicas(),getEvent().catch(()=>defaults)]);showEvent(settings);rows=list.filter(p=>hasIG(p)||hasWA(p));render()}catch(e){$('estado').textContent='La lista todavía no está disponible. Volvé a intentar más tarde.';$('estado').classList.add('error');$('buscar').disabled=true;}
