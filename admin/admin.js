@@ -33,7 +33,7 @@ function button(text,cls,action){const b=el('button',text,cls);b.type='button';b
 async function run(action){if(busy)return;busy=true;status();const buttons=[...document.querySelectorAll('button')].filter(b=>!b.disabled);buttons.forEach(b=>b.disabled=true);try{await action()}catch(e){status(e.message||'Ocurrió un error.',true);if(!session())showLoggedIn(false)}finally{busy=false;buttons.forEach(b=>b.disabled=false);}}
 function token(){const s=session();if(!s)throw Error('La sesión venció. Volvé a ingresar.');return s.access_token;}
 async function refresh(){rows=await getPublicas(token());originalRows=rows.slice();orderDirty=false;$('orderActions').hidden=true;render();if(!$('id').value)$('orden').value=rows.length?Math.max(...rows.map(p=>p.orden))+1:0;}
-function edit(p){guardOrder();$('id').value=p.id;$('nombre').value=p.nombre;$('instagram').value=p.instagram;resetPhoto(p.foto_url);$('orden').value=p.orden;$('activo').checked=p.activo;$('formTitle').textContent='Editar pública';$('cancel').hidden=false;$('nombre').focus();$('promoterForm').scrollIntoView({behavior:'smooth',block:'center'});}
+function edit(p){guardOrder();$('id').value=p.id;$('nombre').value=p.nombre;$('instagram').value=p.instagram||'';$('whatsapp').value=p.whatsapp||'';resetPhoto(p.foto_url);$('orden').value=p.orden;$('activo').checked=p.activo;$('formTitle').textContent='Editar pública';$('cancel').hidden=false;$('nombre').focus();$('promoterForm').scrollIntoView({behavior:'smooth',block:'center'});}
 function render(){
  const active=rows.filter(p=>p.activo).length;
  $('counts').textContent=rows.length+' registrados · '+active+' activos'+(ready?' · '+rows.reduce((a,p)=>a+(stats.get(p.id)||0),0)+' clics':'');$('refreshClicks').hidden=!ready;$('orderHelp').textContent=ready?'Arrastrá desde el asa o usá ↑ y ↓. Guardá el orden al terminar. Los clics son privados.':'El nuevo orden y las estadísticas se habilitan al ejecutar el SQL de mejoras.';
@@ -43,7 +43,7 @@ function render(){
  if(!filtered.length)$('list').append(el('p','No hay públicas para mostrar.'));
  for(const p of filtered){
   const card=el('article',undefined,'card');const top=el('div',undefined,'row');const info=el('div',undefined,'grow');
-  info.append(el('strong',p.nombre),el('div',(p.instagram?'@'+p.instagram:'Falta agregar Instagram')+' · Orden '+p.orden,'sub'));
+  info.append(el('strong',p.nombre),el('div',([p.instagram?'@'+p.instagram:'',p.whatsapp?'+'+p.whatsapp:''].filter(Boolean).join(' · ')||'Sin contacto')+' · Orden '+p.orden,'sub'));
   const idx=rows.findIndex(x=>x.id===p.id);
   const pos=el('span',String(idx+1),'order-number');
   top.append(pos,info,el('span',p.activo?'Activo':'Inactivo','muted'));
@@ -59,7 +59,7 @@ function render(){
   }
   const actions=el('div',undefined,'row');
   if(ready&&!q){const up=el('button','↑','secondary'),down=el('button','↓','secondary');up.type=down.type='button';up.disabled=idx===0;down.disabled=idx===rows.length-1;up.setAttribute('aria-label','Subir a '+p.nombre);down.setAttribute('aria-label','Bajar a '+p.nombre);up.onclick=()=>move(p.id,idx-1);down.onclick=()=>move(p.id,idx+1);actions.append(up,down);}
-  actions.append(button('Editar','secondary',()=>edit(p)),button(p.activo?'Desactivar':'Activar','secondary',async()=>{guardOrder();if(!p.activo&&!p.instagram)throw Error('Agregá su usuario de Instagram antes de activarlo.');if(!p.activo&&!confirm('¿La persona autorizó publicar su contacto?'))return;const r=await savePublica(p.id,{activo:!p.activo},token());if(!r.length)throw Error('No se pudo actualizar.');await refresh();status('Estado actualizado.');}),button('Eliminar','danger',async()=>{guardOrder();if(!confirm('¿Eliminar a '+p.nombre+'?'))return;const r=await removePublica(p.id,token());if(!r.length)throw Error('No se pudo eliminar.');if($('id').value===p.id)resetForm();await refresh();status('Pública eliminado.');}));
+  actions.append(button('Editar','secondary',()=>edit(p)),button(p.activo?'Desactivar':'Activar','secondary',async()=>{guardOrder();if(!p.activo&&!p.instagram&&!p.whatsapp)throw Error('Agregá un medio de contacto antes de activarlo.');if(!p.activo&&!confirm('¿La persona autorizó publicar su contacto?'))return;const r=await savePublica(p.id,{activo:!p.activo},token());if(!r.length)throw Error('No se pudo actualizar.');await refresh();status('Estado actualizado.');}),button('Eliminar','danger',async()=>{guardOrder();if(!confirm('¿Eliminar a '+p.nombre+'?'))return;const r=await removePublica(p.id,token());if(!r.length)throw Error('No se pudo eliminar.');if($('id').value===p.id)resetForm();await refresh();status('Pública eliminado.');}));
   card.append(top,actions);$('list').append(card);
  }
 }
@@ -69,13 +69,15 @@ $('cancel').addEventListener('click',resetForm);
 $('search').addEventListener('input',render);
 $('promoterForm').addEventListener('submit',e=>{e.preventDefault();run(async()=>{
  guardOrder();
- const body={nombre:$('nombre').value.trim(),instagram:$('instagram').value.trim().replace(/^@/,''),foto_url:existingPhoto,activo:$('activo').checked,orden:Number($('orden').value)};
+ const body={nombre:$('nombre').value.trim(),instagram:$('instagram').value.trim().replace(/^@/,''),whatsapp:$('whatsapp').value.trim().replace(/[\s()+-]/g,'')||null,foto_url:existingPhoto,activo:$('activo').checked,orden:Number($('orden').value)};
  if(!body.nombre)throw Error('Ingresá un nombre.');
- if(!/^[A-Za-z0-9._]{1,30}$/.test(body.instagram))throw Error('Ingresá el usuario de Instagram sin enlace.');
+ if(body.instagram&&!/^[A-Za-z0-9._]{1,30}$/.test(body.instagram))throw Error('Ingresá el usuario de Instagram sin enlace.');
+ if(body.whatsapp&&!/^[1-9][0-9]{7,14}$/.test(body.whatsapp))throw Error('Ingresá el número de WhatsApp internacional completo, sin 0 ni 15 locales.');
+ if(!body.instagram&&!body.whatsapp)throw Error('Ingresá Instagram o WhatsApp, al menos uno.');
  if(photoLoading)throw Error('La foto todavía se está procesando.');
  if(body.activo&&!confirm('¿La persona autorizó publicar su contacto?'))return;
  if(pendingPhoto){if(!confirm('¿Tenés autorización para publicar esta foto? El archivo tendrá un enlace público, incluso si el perfil está inactivo.'))return;status('Subiendo foto...');const url=await uploadPhoto(pendingPhoto,token());body.foto_url=url;existingPhoto=url;pendingPhoto=null;}
- const result=await savePublica($('id').value||null,body,token());
+ let result;try{result=await savePublica($('id').value||null,body,token());}catch(e){if(!body.whatsapp&&/null value.*whatsapp/i.test(e.message))throw Error('Para registrar sin WhatsApp, ejecutá supabase/instagram.sql en Supabase.');throw e;}
  if(!result.length)throw Error('No se guardaron los cambios.');
  resetForm();await refresh();status('Pública guardado.');
 })});
