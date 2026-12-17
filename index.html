@@ -43,4 +43,12 @@ body.public-page{font-family:'Space Grotesk',Arial,sans-serif}
  .public-page #lista .person .arrow{width:20px;height:20px}
  .public-page #estado:empty{min-height:0}
 }
-</style></head><body class="public-page"><div class="cdf-stage" aria-hidden="true"><div class="cdf-aurora"></div><div class="cdf-beam"></div><div class="cdf-beam pink"></div><div class="cdf-beam green"></div><div class="cdf-grain"></div></div><main><header><div class="mark" id="eventLogo" aria-hidden="true">CDF</div><h1 id="titulo">Publicas CDF</h1><p id="eventName" hidden></p><p id="eventDate" hidden></p><p>Conseguí tus anticipadas</p></header><input id="buscar" type="search" placeholder="Buscar un pública..." aria-label="Buscar un pública"><div class="label">Elegí tu pública</div><div id="estado" class="status" role="status">Cargando...</div><section id="lista" aria-label="Públicas disponibles"></section><footer>Contactá directamente a tu pública oficial.</footer></main><script type="module" src="./public.js?v=instagram1"></script></body></html>
+.public-page .contact-actions{display:flex;align-items:center;gap:7px;flex:none}
+.public-page .contact-link{display:grid;place-items:center;width:44px;height:44px;border:1px solid currentColor;border-radius:12px;text-decoration:none;background:#111118;transition:background .15s}
+.public-page .contact-link svg{width:23px;height:23px;display:block}
+.public-page .contact-link.instagram{color:#ed00b5}
+.public-page .contact-link.whatsapp{color:#43c84c}
+.public-page .contact-link:hover{background:#292331}
+.public-page #lista .person:hover{transform:none}
+@media(max-width:600px){.public-page #lista .person{gap:9px}.public-page .contact-actions{gap:5px}.public-page .contact-link{width:44px;height:44px;border-radius:10px}.public-page .contact-link svg{width:21px;height:21px}}
+</style></head><body class="public-page"><div class="cdf-stage" aria-hidden="true"><div class="cdf-aurora"></div><div class="cdf-beam"></div><div class="cdf-beam pink"></div><div class="cdf-beam green"></div><div class="cdf-grain"></div></div><main><header><div class="mark" id="eventLogo" aria-hidden="true">CDF</div><h1 id="titulo">Publicas CDF</h1><p id="eventName" hidden></p><p id="eventDate" hidden></p><p>Conseguí tus anticipadas</p></header><input id="buscar" type="search" placeholder="Buscar un pública..." aria-label="Buscar un pública"><div class="label">Elegí tu pública</div><div id="estado" class="status" role="status">Cargando...</div><section id="lista" aria-label="Públicas disponibles"></section><footer>Contactá directamente a tu pública oficial.</footer></main><script type="module" src="./public.js?v=contactos2"></script></body></html>
