@@ -4,7 +4,7 @@ import {defaults,getEvent,registerClick} from './event.js?v=1';
 const $=id=>document.getElementById(id);
 let eventSettings=defaults;
 
-// Quitar el negro real de los logos sobre fondo negro, sin tocar el original.
+// Conservar transparencia nativa y corregir los fondos de logos antiguos.
 function renderLogo(url){
  const host=$('eventLogo');
  const img=el('img');img.alt='';
@@ -19,22 +19,23 @@ function renderLogo(url){
    const ctx=canvas.getContext('2d',{willReadFrequently:true});if(!ctx)throw Error('Canvas no disponible');
    ctx.drawImage(img,0,0,canvas.width,canvas.height);
    const w=canvas.width,h=canvas.height,data=ctx.getImageData(0,0,w,h),p=data.data;
-   let dark=0,total=0;
-   const sample=(x,y)=>{const i=(y*w+x)*4;total++;if(p[i+3]>240&&Math.max(p[i],p[i+1],p[i+2])<=28)dark++;};
+   let dark=0,white=0,transparent=0,total=0;
+   const sample=(x,y)=>{const i=(y*w+x)*4;total++;const max=Math.max(p[i],p[i+1],p[i+2]),min=Math.min(p[i],p[i+1],p[i+2]);if(p[i+3]<32)transparent++;else if(p[i+3]>240){if(max<=28)dark++;if(min>=237&&max-min<=17)white++;}};
    const step=Math.max(1,Math.floor(Math.min(w,h)/60));
    for(let x=0;x<w;x+=step){sample(x,0);sample(x,h-1);}
    for(let y=0;y<h;y+=step){sample(0,y);sample(w-1,y);}
-   if(dark/total>=0.8){
+   const blackBackground=dark/total>=0.8,whiteBackground=white/total>=0.8;
+   if(blackBackground||whiteBackground){
     for(let i=0;i<p.length;i+=4){
      const peak=Math.max(p[i],p[i+1],p[i+2]);
-     if(peak<=12){p[i+3]=0;}
-     else if(peak<30){p[i+3]=Math.round(p[i+3]*(peak-12)/18);}
+     if(blackBackground){if(peak<=12){p[i+3]=0;}else if(peak<30){p[i+3]=Math.round(p[i+3]*(peak-12)/18);}}
+     else{const low=Math.min(p[i],p[i+1],p[i+2]);if(low>=242&&peak-low<=18)p[i+3]=0;else if(low>=220&&peak-low<=20)p[i+3]=Math.round(p[i+3]*(242-low)/22);}
     }
     ctx.putImageData(data,0,0);
     canvas.setAttribute('aria-hidden','true');
     host.replaceChildren(canvas);
    }
-   if(dark/total>=0.8)host.classList.add('logo-transparent');
+   if(blackBackground||whiteBackground||transparent/total>.1)host.classList.add('logo-transparent');
   }catch(e){/* La imagen original se conserva si no se puede leer el archivo. */}
  };
  host.classList.add('has-logo');host.classList.remove('logo-transparent');

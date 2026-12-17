@@ -1,5 +1,5 @@
 import {configured,session,clearSession,login,logout,request,getPublicas,savePublica,removePublica,el,safePhoto} from '../api.js';
-import {preparePhoto,uploadPhoto} from '../photo.js?v=1';
+import {preparePhoto,uploadPhoto} from '../photo.js?v=logo-png1';
 import {cropProfilePhoto} from './crop.js?v=1';
 import {defaults,getEvent,saveEvent,getClicks,reorder} from '../event.js?v=1';
 const $=id=>document.getElementById(id);
@@ -9,7 +9,7 @@ $('tabPeople').addEventListener('click',()=>showTab(false));
 $('tabEvent').addEventListener('click',()=>showTab(true));
 function eventLogoPreview(url){if(eventLogoObject){URL.revokeObjectURL(eventLogoObject);eventLogoObject='';}const img=$('eventLogoPreview');img.hidden=!url;if(url)img.src=url;else img.removeAttribute('src');$('eventLogoRemove').hidden=!url;}
 function fillEvent(e){eventLogoVersion++;eventLogoLoading=false;eventData={...e};eventLogoBlob=null;$('eventTitle').value=e.titulo;$('eventName').value=e.evento;$('eventDate').value=e.fecha||'';$('eventMessage').value=e.mensaje;$('eventLogoFile').value='';eventLogoPreview(safePhoto(e.logo_url));}
-$('eventLogoFile').addEventListener('change',async()=>{const file=$('eventLogoFile').files[0];if(!file)return;const v=++eventLogoVersion;eventLogoLoading=true;try{const b=await preparePhoto(file);if(v!==eventLogoVersion)return;eventLogoBlob=b;const u=URL.createObjectURL(b);eventLogoPreview(u);eventLogoObject=u;}catch(e){if(v===eventLogoVersion)status(e.message,true);}finally{if(v===eventLogoVersion)eventLogoLoading=false;}});
+$('eventLogoFile').addEventListener('change',async()=>{const file=$('eventLogoFile').files[0];if(!file)return;const v=++eventLogoVersion;eventLogoLoading=true;try{const b=await preparePhoto(file,{transparent:true});if(v!==eventLogoVersion)return;eventLogoBlob=b;const u=URL.createObjectURL(b);eventLogoPreview(u);eventLogoObject=u;}catch(e){if(v===eventLogoVersion)status(e.message,true);}finally{if(v===eventLogoVersion)eventLogoLoading=false;}});
 $('eventLogoRemove').addEventListener('click',()=>{eventLogoVersion++;eventLogoLoading=false;eventLogoBlob=null;eventData.logo_url='';$('eventLogoFile').value='';eventLogoPreview('');});
 $('eventForm').addEventListener('submit',e=>{e.preventDefault();run(async()=>{if(!ready)throw Error('Primero ejecutá el SQL de mejoras en Supabase.');if(eventLogoLoading)throw Error('Esperá a que se procese el logo.');const body={titulo:$('eventTitle').value.trim(),evento:$('eventName').value.trim(),fecha:$('eventDate').value||null,logo_url:eventData.logo_url,mensaje:$('eventMessage').value.trim()};if(!body.titulo||!body.mensaje)throw Error('Completá el nombre y el mensaje.');if(eventLogoBlob){status('Subiendo logo...');body.logo_url=(await uploadPhoto(eventLogoBlob,token()))+'?cdf_custom=1';eventData.logo_url=body.logo_url;eventLogoBlob=null;}fillEvent(await saveEvent(body,token()));status('Configuración guardada.');});});
 $('refreshClicks').addEventListener('click',()=>run(async()=>{if(!ready)throw Error('Primero ejecutá el SQL de mejoras.');const c=await getClicks(token());stats=new Map(c.map(x=>[x.publica_id,Number(x.total)]));render();status('Estadísticas actualizadas.');}));
