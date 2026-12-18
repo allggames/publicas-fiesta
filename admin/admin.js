@@ -81,6 +81,9 @@ $('promoterForm').addEventListener('submit',e=>{e.preventDefault();run(async()=>
  if(!result.length)throw Error('No se guardaron los cambios.');
  resetForm();await refresh();status('Pública guardado.');
 })});
+try{
 showLoggedIn(false);
 if(!configured){status('Falta configurar la clave pública de Supabase en config.js.',true);$('loginForm').querySelector('button').disabled=true;}
-else if(session()){run(async()=>{const a=await request('/rest/v1/fiesta_admins?select=user_id',{token:token()});if(!a.length){clearSession();throw Error('Sin permiso de administración.')}await refresh();await loadExtras();showLoggedIn(true);});}
+else if(session()){await run(async()=>{const a=await request('/rest/v1/fiesta_admins?select=user_id',{token:token()});if(!a.length){clearSession();throw Error('Sin permiso de administración.')}await refresh();await loadExtras();showLoggedIn(true);});}
+
+}finally{window.dispatchEvent(new Event('cdf-ready'));}

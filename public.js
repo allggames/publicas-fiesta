@@ -65,4 +65,4 @@ function render(){
  }
 }
 $('buscar').addEventListener('input',render);
-try{const [list,settings]=await Promise.all([getPublicas(),getEvent().catch(()=>defaults)]);showEvent(settings);rows=list.filter(p=>hasIG(p)||hasWA(p));render()}catch(e){$('estado').textContent='La lista todavía no está disponible. Volvé a intentar más tarde.';$('estado').classList.add('error');$('buscar').disabled=true;}
+try{const [list,settings]=await Promise.all([getPublicas(),getEvent().catch(()=>defaults)]);showEvent(settings);rows=list.filter(p=>hasIG(p)||hasWA(p));render()}catch(e){$('estado').textContent='La lista todavía no está disponible. Volvé a intentar más tarde.';$('estado').classList.add('error');$('buscar').disabled=true;}finally{window.dispatchEvent(new Event('cdf-ready'));}
