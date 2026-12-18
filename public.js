@@ -43,7 +43,7 @@ function renderLogo(url){
  img.src=url;
 }
 
-function showEvent(e){eventSettings=e;$('titulo').textContent=e.titulo;document.title=e.titulo+' | Anticipadas';$('eventName').textContent=e.evento;$('eventName').hidden=!e.evento;$('eventDate').hidden=!e.fecha;if(e.fecha)$('eventDate').textContent=new Intl.DateTimeFormat('es-AR',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(e.fecha+'T00:00:00Z'));const logo=safePhoto(e.logo_url);if(logo){if(new URL(logo).searchParams.get('cdf_custom')==='1'){renderLogo(logo);}else{const host=$('eventLogo');const img=el('img');img.alt='';img.src='./cdf-logo-transparent.svg';img.onerror=()=>renderLogo(logo);host.classList.add('has-logo','logo-transparent');host.replaceChildren(img);}}}
+function showEvent(e){eventSettings=e;$('titulo').textContent=e.titulo;document.title=e.titulo+' | Anticipadas';$('eventDescription').textContent=e.evento?.trim()||'Conseguí tus anticipadas';const logo=safePhoto(e.logo_url);if(logo){if(new URL(logo).searchParams.get('cdf_custom')==='1'){renderLogo(logo);}else{const host=$('eventLogo');const img=el('img');img.alt='';img.src='./cdf-logo-transparent.svg';img.onerror=()=>renderLogo(logo);host.classList.add('has-logo','logo-transparent');host.replaceChildren(img);}}}
 $('titulo').textContent=config.titulo;
 let rows=[];
 const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
